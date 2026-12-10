@@ -547,11 +547,12 @@ function update(dt) {
       state.hp = d.maxHp; state.energy = d.maxEn; state.inBoat = false;
       const safe = state.tutorialPhase ? TUTORIAL_ISLAND : (ISLANDS.find(i => i.id === state.spawnIsland) || ISLANDS[0]);
       player.x = safe.x; player.y = safe.y + 80;
-      UIManager.toast(`Respawned at ${safe.name}.`);
+           UIManager.toast(`Respawned at ${safe.name}.`);
     }
   }
+  VFX.update(dt);
+  updateAutoFarm(dt);
 }
-
 function damagePlayer(rawDmg, attacker, opts = {}) {
   if (player.invuln > 0 && !opts.antiDodge) return;
   const hasHaki = attacker && (attacker.isBoss || ENEMY_TYPES[attacker.typeKey]?.hasHaki);
